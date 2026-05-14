@@ -1,3 +1,5 @@
+import math
+
 def Plus(X, Y):
     XLS = X.split('/')
     a = int(XLS[0])
@@ -11,26 +13,9 @@ def Plus(X, Y):
     return f"{e}/{f}"
 
 def Simp(iA, iB):
-
-    #     21  |  35
-    # 1   14  |  21    1  
-    #      7     14    2
-    #            14
-
-    iS, iL = iA, iB
-    if iS > iL:
-        iS, iL = iB, iA
+    g = math.gcd(iA, iB)
+    return iA//g, iB//g
     
-    M = 2
-    while M > 1:
-        M = iL % iS
-        if M >= 1:
-            iL = iS
-            iS = M
-    if M == 1:
-        iS = 1
-    return int(iA/iS), int(iB/iS)
-
 N = eval(input())
 for i in range(N):
     LS = input().split(' ')
